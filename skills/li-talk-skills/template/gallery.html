@@ -211,7 +211,7 @@ window.LI_TALK_STYLES = [
   {"key":"magazine","label":"杂志复古","family":"modern","mascot":"xiaoqian","look":"墨绿、橘红、米白撞色拼贴，撕边纸、胶带、套印错位，宋体大标题","fit":"观点、方法论、读书分享、复盘总结"},
   {"key":"brutal","label":"新粗野主义","family":"modern","mascot":"pengpeng","look":"奶黄底加墨点阵，粗黑描边、不带模糊的硬阴影，黄粉蓝三种色块，卡片「砸」下来","fit":"上手教程、流程步骤、产品和工具介绍、内部分享"},
   {"key":"pixel","label":"像素游戏","family":"pixel","mascot":"xiaoqi","look":"像 8-bit 游戏的标题画面：深夜蓝抖动夜空和远山，全页对齐 4px 网格、只用 16 色，金色像素大标题","fit":"上手教程、新人引导、闯关式分步、轻松的团队分享"},
-  {"key":"fangguo","label":"方果","family":"corp","mascot":"fangfang","look":"方果 ERP 的品牌风格：近白底上慢慢流动的淡蓝柔光和网格，纯白大圆角卡片，品牌蓝主色，大气的大数字和图表，左上角带方果 Logo","fit":"给客户演讲、领导汇报、产品介绍、经营数据"}
+  {"key":"fangguo","label":"方果风","family":"corp","mascot":"fangfang","look":"方果的品牌风格：近白底上慢慢流动的淡蓝柔光和网格，纯白大圆角卡片，品牌蓝主色，大气的大数字和图表，左上角带方果 Logo","fit":"给客户演讲、领导汇报、产品介绍、经营数据"}
 ];
 </script>
 <script>
@@ -229,7 +229,7 @@ window.LI_TALK_STYLES = [
   var I = Deck._, FAMILY = I.FAMILY || {};
   var keys = Object.keys(I.SCENES).filter(function (k) { return k !== 'plain'; });
   if (!keys.length) return;
-  var FAMS = [['hand', '手绘风', '楷书'], ['modern', '现代风', '黑体，杂志复古用宋体'], ['pixel', '像素风', '像素字体'], ['corp', '企业风', '公司品牌专属']];
+  var FAMS = [['hand', '手绘风', '楷书'], ['modern', '现代风', '黑体，杂志复古用宋体'], ['pixel', '像素风', '像素字体'], ['corp', '企业风', '品牌专属']];
   // 在线编辑（serve 打开的，地址带 ?edit=口令）时，换风格、回总览都带着口令，不然一换风格就退出编辑了
   var edit = qs.get('edit'), keep = edit ? '&edit=' + encodeURIComponent(edit) : '';
   var home = location.href.split(/[?#]/)[0] + (edit ? '?edit=' + encodeURIComponent(edit) : '');   // 不带 scene、# 的地址：打开就是总览

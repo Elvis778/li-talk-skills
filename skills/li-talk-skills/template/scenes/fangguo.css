@@ -276,7 +276,7 @@
 [data-scene="fangguo"] .fg-float-b p{font:500 30px/1.35 var(--f-hand);color:var(--ink-2)}
 [data-scene="fangguo"] .fg-float-b p b{display:block;font-size:36px;font-weight:700;color:var(--ink)}
 
-/* ---------- 折角标签（照方果工具箱「API」小卡）：卡片右下角切掉一块，切口上盖一片折过来的浅色三角，三角下面一道柔和投影，像纸角翘起来 ----------
+/* ---------- 折角标签：卡片右下角切掉一块，切口上盖一片折过来的浅色三角，三角下面一道柔和投影，像纸角翘起来 ----------
    - 卡面画在 ::before 上（clip-path 切角），折过来的三角是 ::after（SVG，左上一点小圆角，自带一道往左上落的投影）；
      整体阴影用元素自己的 filter: drop-shadow，跟着切角走，不露方形阴影
    - 元素自己留一层透明的渐变底：自检遇到渐变底不量对比度（白字其实压在蓝色卡面上，蓝色最浅处和白字也有 3.5:1）
@@ -423,10 +423,11 @@
 [data-scene="fangguo"] .fg-facts p{margin-top:12px;font:400 28px/1.2 var(--f-hand);color:var(--ink-3)}
 [data-scene="fangguo"] .fg-qrs{display:flex;gap:26px}
 [data-scene="fangguo"] .fg-qr{width:250px;padding:24px 24px 20px;border-radius:28px;background:#fff;box-shadow:var(--fg-card);text-align:center;font:500 28px/1.2 var(--f-hand);color:var(--ink-2)}
-[data-scene="fangguo"] .fg-qr::before{content:"";display:block;width:198px;height:198px;margin:0 auto 14px;background:center/contain no-repeat}
-[data-scene="fangguo"] .fg-qr[data-fg-qr="wechat"]::before{background-image:url("../vendor/brand/fangguo/qr-wechat.png")}
-[data-scene="fangguo"] .fg-qr[data-fg-qr="douyin"]::before{background-image:url("../vendor/brand/fangguo/qr-douyin.png")}
-[data-scene="fangguo"] .fg-qr[data-fg-qr="business"]::before{background-image:url("../vendor/brand/fangguo/qr-business.png")}
+/* 二维码：卡里放一张 <img>（图在课件的 素材/ 里）；没放图时 ::before 画一个「二维码」占位框 */
+[data-scene="fangguo"] .fg-qr>img{display:block;width:198px;height:198px;margin:0 auto 14px;object-fit:contain}
+[data-scene="fangguo"] .fg-qr::before{content:"二维码";display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:198px;height:198px;margin:0 auto 14px;
+  border:3px dashed #C9D6EC;border-radius:18px;background:#F5F8FD;font:500 26px/1 var(--f-hand);color:#66738A}
+[data-scene="fangguo"] .fg-qr:has(>img)::before{display:none}
 [data-scene="fangguo"] .fg-contact{padding:28px 40px;border-radius:28px;background:#fff;box-shadow:var(--fg-card)}
 [data-scene="fangguo"] .fg-contact>p{display:grid;grid-template-columns:auto 1fr;column-gap:18px;font:400 34px/1.5 var(--f-hand);color:var(--ink-2)}
 [data-scene="fangguo"] .fg-contact>p+p{margin-top:8px}

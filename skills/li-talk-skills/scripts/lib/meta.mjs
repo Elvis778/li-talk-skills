@@ -1,6 +1,6 @@
 // 课件进度文件 .li-talk.json 的读写，以及 confirm 命令
 //   confirm <课件目录> <outline|script|style|trial|review> [--scenes a,b] [--mascot m]
-//   confirm <课件目录> about [--skip]   记下用户要不要「关于我们」（方果）或「关于我」（别的风格）页：加了 / 不加
+//   confirm <课件目录> about [--skip]   记下用户要不要「关于我们」（方果风）或「关于我」（别的风格）页：加了 / 不加
 //   confirm <课件目录> host --url 链接 | --skip   记下托管成的在线链接，或者不托管
 // 五处必须停下等用户确认的环节（提纲、讲稿、风格、3 页试做、过稿），用户点头后由 AI 运行 confirm 记下来，
 // guide 据此判断做到哪一步；换对话、换模型也能接着做。

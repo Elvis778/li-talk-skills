@@ -92,7 +92,7 @@ Deck.add({
 });
 
 /* p11 选风格（一）：先看手绘风 8 种，一拍一排；这份教程用的就是第二排的水彩田园。
-   风格家族按「手绘风 → 现代风 → 像素风 → 企业风」的顺序讲，企业风（方果）放最后、只给一张小图。
+   风格家族按「手绘风 → 现代风 → 像素风 → 企业风」的顺序讲，企业风（方果风）放最后、只给一张小图。
    每张图贴在一张水彩纸上，点一下新窗口打开样册看这种风格 */
 Deck.add({
   id: 'p11',
@@ -123,7 +123,7 @@ Deck.add({
   ],
 });
 
-/* p12 选风格（二）：左边现代风 6 种（三列两排），右边一列小图：像素风一张，最后是企业风（方果）一张，都只放小图 */
+/* p12 选风格（二）：左边现代风 6 种（三列两排），右边一列小图：像素风一张，最后是企业风（方果风）一张，都只放小图 */
 Deck.add({
   id: 'p12',
   chapter: '三、做一份课件',
@@ -145,14 +145,14 @@ Deck.add({
       <a class="p-ti p-row wc-paper" href="../gallery.html?scene=pixel" target="_blank" rel="noopener"><img src="素材/styles/pixel.jpg" alt="像素游戏"><span><b>像素游戏</b><span data-small>像素风 · 自成一套</span></span></a>
     </div>
     <div class="abs p-tw" data-beat="3" style="left:1300px;top:500px;width:500px">
-      <a class="p-ti p-row wc-paper" href="../gallery.html?scene=fangguo" target="_blank" rel="noopener"><img src="素材/styles/fangguo.jpg" alt="方果"><span><b>方果</b><span data-small>企业风 · 公司品牌专属</span></span></a>
+      <a class="p-ti p-row wc-paper" href="../gallery.html?scene=fangguo" target="_blank" rel="noopener"><img src="素材/styles/fangguo.jpg" alt="方果风"><span><b>方果风</b><span data-small>企业风 · 品牌专属</span></span></a>
     </div>
     <div class="mascot guide" style="left:1660px;top:100px"></div>`,
   notes: [
     { beat: 0, say: '再看另外三类。' },
     { beat: 1, key: '现代风', say: '现代风有六种：科技暗黑、毛玻璃、液态玻璃、扁平插画、杂志复古、新粗野主义。' },
     { beat: 2, key: '像素风', say: '像素游戏自成一套，是像素风。' },
-    { beat: 3, key: '企业风', say: '另有一种企业风，方果，是公司品牌专属的风格。AI 会按你的内容推荐，选哪个你说了算。' },
+    { beat: 3, key: '企业风', say: '另有一种企业风，方果风，是品牌专属的风格。AI 会按你的内容推荐，选哪个你说了算。' },
   ],
 });
 
@@ -235,7 +235,7 @@ Deck.add({
 });
 
 /* p16 「关于我」页（绘本跨页）：上面一幅大插画——草坡上立着一个画架，画布上是一张小小的自画像；
-   下面一行绘本旁白就是那句愿景；第 1 拍出「小黎的愿景」一行，第 2 拍一块水彩小标签写方果的说法 */
+   下面一行绘本旁白就是那句愿景；第 1 拍出「小黎的愿景」一行，第 2 拍一块水彩小标签写方果风的说法 */
 Deck.add({
   id: 'p16',
   chapter: '三、做一份课件',
@@ -280,12 +280,12 @@ Deck.add({
     </div>
     <p class="wc-tale abs p16-q" data-beat="0" style="left:120px;top:690px;width:1680px">在分享知识和经验的最后，也<em class="key">分享一下你自己</em></p>
     <p class="abs p16-by" data-beat="1" data-mascot="1" data-mascot-side="stay" data-mascot-pose="happy" style="left:120px;top:806px;width:1680px">小黎的愿景 · 过稿前，AI 会问你要不要加一页「关于我」</p>
-    <p class="abs p16-note" data-beat="2" style="left:120px;top:890px;width:1680px"><span class="tag t-blue">用方果风格时，问的是「关于我们」</span></p>
+    <p class="abs p16-note" data-beat="2" style="left:120px;top:890px;width:1680px"><span class="tag t-blue">用方果风时，问的是「关于我们」</span></p>
     <div class="mascot guide" style="left:1100px;top:430px"></div>`,
   notes: [
     { beat: 0, key: '分享一下你自己', say: '过稿之前，AI 会转告一句话：小黎的愿景，希望你在分享知识和经验的最后，也分享一下你自己。' },
     { beat: 1, key: '关于我', say: '然后问你要不要在结尾前加一页关于我，让听众认识讲这堂课的人。' },
-    { beat: 2, key: '关于我们', say: '用方果风格时，问的是要不要加一页关于我们。' },
+    { beat: 2, key: '关于我们', say: '用方果风时，问的是要不要加一页关于我们。' },
   ],
 });
 

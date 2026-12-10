@@ -1,5 +1,5 @@
 /* =====================================================================
-   方果 fangguo 自己的样板页：一份方果 ERP 的客户演讲（完整的 20 页演示在仓库外的 _private/brand/方果演示/，这里挑了最有代表性的 10 页）
+   方果 fangguo 自己的样板页：一份客户演讲，挑了最有代表性的 10 页
    - t-fangguo-cover 封面、t-fangguo-quote 金句页、t-fangguo-hero 大数字、t-fangguo-chart 柱状图加环形图、
      t-fangguo-demo 界面演示★、t-fangguo-mock 套图★、t-fangguo-pipe 订单流水线★、t-fangguo-lens 聚焦框★、t-fangguo-hub 平台汇聚★、
      t-fangguo-about 关于我们（最后一页）。★ 是方果的招牌交互
@@ -11,7 +11,7 @@
    - 组件只在方果里有样子（换成别的风格会乱）：这几页只给 scene: 'fangguo' 用
    - 抄过去时：id 换成 p〈讲稿页号〉，samples/fangguo.css 里对应的 [data-id="t-fangguo-…"] 和 t-fangguo-… 的类名一起换；字照讲稿改；
      坐标都是舞台坐标（1920×1080），版式组件的用法见 scenes/fangguo.js 开头的说明和 references/styles.md 的方果一节。
-     除了大数字页、关于我们的官网数字和公司信息，其余经营数字、案例都是示例数字，换成你的
+     页面里的数字、案例、讲者和联系方式都是示例，换成你的
    ===================================================================== */
 
 /* 封面（对客户）：不对称构图。左边一组大字（品牌红只点「一站式」三个字），右边一整块出血的浅蓝底板（.fg-bleed，画在背景层里，
@@ -23,12 +23,12 @@ Deck.add({
   id: 't-fangguo-cover',
   chapter: '开场',
   scene: 'fangguo',
-  title: '方果 ERP：POD 工厂的一站式生产系统',
+  title: '方果：POD 工厂的一站式生产系统',
   noTitle: true,
   html: `
     <i class="fg-bleed" hidden></i>
     <div class="abs fg-cover" data-beat="0" style="left:150px;top:220px;width:860px">
-      <span class="fg-chip">方果 ERP · 客户方案</span>
+      <span class="fg-chip">方果 · 客户方案</span>
       <h1 class="fg-hero t-fangguo-cover-h">POD 工厂的<br><span class="fg-red">一站式</span>生产系统</h1>
       <p class="fg-sub">接单、套图、生产、发货，一套系统跑通</p>
     </div>
@@ -48,12 +48,12 @@ Deck.add({
         <p data-small><b>自动套图</b>今日完成率</p>
       </div>
     </div>
-    <p class="abs fg-who" data-beat="1" style="left:150px;top:880px"><span>主讲 <b>方果产品部</b></span><span>2026 年 11 月</span></p>
-    <div class="abs fg-fold" data-beat="1" data-recede="off" data-mascot="1" data-mascot-side="stay" data-mascot-pose="happy" style="left:1530px;top:140px"><b class="fg-num" data-to="10">10</b> 万+ 用户</div>
+    <p class="abs fg-who" data-beat="1" style="left:150px;top:880px"><span>主讲 <b>〈你的名字〉</b></span><span>2026 年 11 月</span></p>
+    <div class="abs fg-fold" data-beat="1" data-recede="off" data-mascot="1" data-mascot-side="stay" data-mascot-pose="happy" style="left:1530px;top:140px"><b class="fg-num" data-to="30">30</b>+ 平台</div>
     <div class="mascot guide" style="left:1580px;top:820px"></div>`,
   notes: [
-    { beat: 0, key: '一站式', say: '大家好，今天花二十分钟，讲讲方果 ERP 怎么帮 POD 工厂把接单、套图、生产、发货一套跑通。' },
-    { beat: 1, say: '我是方果产品部的同事。方果现在服务了十万多家用户。' },
+    { beat: 0, key: '一站式', say: '大家好，今天花二十分钟，讲讲方果怎么帮 POD 工厂把接单、套图、生产、发货一套跑通。' },
+    { beat: 1, say: '我是〈你的名字〉。方果已经对接了三十多个电商平台。' },
   ],
 });
 
@@ -87,32 +87,32 @@ Deck.add({
 /* 大数字（一个主数字 + 三个辅助）：380px 的主数字压在版面上做视觉锚点，右边三张小卡错开成台阶。
    数字都写成 .fg-num.fg-odo：到拍时每一位先快速翻动，再从左到右依次停在读数上（只改真数字自己的字）。
    1 拍主数字滚上来、方小果惊讶（wow）；2–4 拍三张小卡依次浮上来。
-   抄过去改哪里：主数字（单位写在 <small>）、说明；三张小卡的数字、两行说明。这一页的数字取自方果官网 */
+   抄过去改哪里：主数字（单位写在 <small>）、说明；三张小卡的数字、两行说明；底部一行写数据的出处。示例数字，换成你的 */
 Deck.add({
   id: 't-fangguo-hero',
-  chapter: '一、方果是谁',
-  chapterShort: '方果是谁',
-  topic: '用数字说话',
+  chapter: '一、用数字说话',
+  chapterShort: '核心数字',
+  topic: '效果一览',
   scene: 'fangguo',
-  title: '专注 POD 的 SaaS ERP',
+  title: '省下来的，都是时间',
   html: `
     <div class="abs" data-beat="1" data-mascot="1" data-mascot-side="right" data-mascot-pose="wow" data-mascot-dy="-40" style="left:120px;top:280px">
-      <b class="fg-num fg-g fg-odo t-fangguo-hero-n">10<small>万+</small></b>
-      <p class="fg-cap">累计服务用户</p>
+      <b class="fg-num fg-g fg-odo t-fangguo-hero-n">3<small>分钟</small></b>
+      <p class="fg-cap">拉完全天的订单</p>
     </div>
     <div class="abs col t-fangguo-hero-side" style="left:1100px;top:270px;width:700px;--gap:26px">
-      <div class="fg-mini" data-beat="2"><b class="fg-num fg-odo">70<small>%+</small></b><p>POD 市场<br>占有率</p></div>
-      <div class="fg-mini" data-beat="3"><b class="fg-num fg-odo">95<small>%</small></b><p>覆盖<br>印花行业</p></div>
-      <div class="fg-mini" data-beat="4"><b class="fg-num fg-odo">8<small>年</small></b><p>专注<br>POD 行业</p></div>
+      <div class="fg-mini" data-beat="2"><b class="fg-num fg-odo">98<small>%</small></b><p>订单<br>自动套图</p></div>
+      <div class="fg-mini" data-beat="3"><b class="fg-num fg-odo">30<small>+</small></b><p>对接<br>电商平台</p></div>
+      <div class="fg-mini" data-beat="4"><b class="fg-num fg-odo">99<small>%</small></b><p>当天<br>发货率</p></div>
     </div>
-    <p class="abs fg-foot" data-beat="0" style="left:120px;right:120px;top:960px"><span data-small>数据来源：方果官网</span><span data-small>fangguo.com</span></p>
+    <p class="abs fg-foot" data-beat="0" style="left:120px;right:120px;top:960px"><span data-small>数据为示例</span><span data-small>统计到 2026 年 10 月</span></p>
     <div class="mascot guide" style="left:760px;top:820px"></div>`,
   notes: [
-    { beat: 0, say: '先用几个数字认识方果。' },
-    { beat: 1, key: '10 万+', say: '方果累计服务的用户超过十万。' },
-    { beat: 2, key: '70%', say: 'POD 行业的市场占有率超过七成。' },
-    { beat: 3, key: '95%', say: '覆盖了九成五的印花行业。' },
-    { beat: 4, key: '8 年', say: '我们只做这一件事，已经八年。' },
+    { beat: 0, say: '先用几个数字，看看用上方果之后省下了什么。' },
+    { beat: 1, key: '3 分钟', say: '一整天的订单，三分钟就能拉完。' },
+    { beat: 2, key: '98%', say: '九成八的订单自动套图，不用人一张张做。' },
+    { beat: 3, key: '30+', say: '三十多个电商平台，在一个后台里接单。' },
+    { beat: 4, key: '99%', say: '当天发货率做到了九成九。' },
   ],
 });
 
@@ -124,7 +124,7 @@ Deck.add({
    .fg-donut 的 data-fg-donut（各段比例）、中间的合计（data-to 和字）、图例的名字和百分比。示例数字，换成你的 */
 Deck.add({
   id: 't-fangguo-chart',
-  chapter: '一、方果是谁',
+  chapter: '一、用数字说话',
   chapterShort: '增长',
   topic: '季度数字',
   scene: 'fangguo',
@@ -317,11 +317,12 @@ Deck.add({
   ],
 });
 
-/* 关于我们（结尾前可选加的一页，这里是最后一页）：左边公司名小胶囊、「满怀理想 脚踏实地」两行大字、一句简介，下面三个官网数字；
-   右边三张二维码卡（公众号、抖音号、商务合作企业微信）和一张联系方式卡（电话、官网、地址）。
+/* 关于我们（结尾前可选加的一页，这里是最后一页）：左边公司名小胶囊、两行大字、一句简介，下面三个数字；
+   右边三张二维码卡（比如公众号、抖音号、商务合作）和一张联系方式卡（电话、官网、地址）。
    1 拍：三个数字从 0 滚上来；2 拍：二维码和联系方式浮上来，方小果鞠躬致谢（thanks）。
-   这一页的信息都是方果的真实信息（取自官网），二维码图片在 vendor/brand/fangguo/，由 fangguo.css 按 data-fg-qr 显示：
-   wechat 公众号、douyin 抖音号、business 商务合作。抄过去基本不用改；最后一页底部留给引擎自动加的署名，别往 y 990 以下放字 */
+   这一页的公司信息都是占位，抄过去时换成用户给的：〈〉里的字照填；二维码卡里放一张图 <img src="素材/公众号.png" alt="公众号">
+   （图放进 素材/），没放图时显示「二维码」占位框；用户没给的那一项整块删掉，不要编。
+   最后一页底部留给引擎自动加的署名，别往 y 990 以下放字 */
 Deck.add({
   id: 't-fangguo-about',
   chapter: '关于我们',
@@ -331,29 +332,29 @@ Deck.add({
   noTitle: true,
   html: `
     <div class="abs fg-about" data-beat="0" style="left:150px;top:190px;width:760px">
-      <span class="fg-chip">深圳市渔童科技有限公司</span>
-      <h1>满怀理想<br>脚踏实地</h1>
-      <p>致力于柔性制造、智能化生产，让按需生产、自动化、规模化、智能化成为可能。</p>
+      <span class="fg-chip">方果</span>
+      <h1>让每一单<br>都准时发出</h1>
+      <p>〈一句话介绍公司〉</p>
     </div>
     <div class="abs fg-facts" data-beat="1" style="left:150px;top:690px">
-      <div><b class="fg-num fg-g" data-to="10">10<small>万+</small></b><p data-small>服务用户</p></div>
-      <div><b class="fg-num fg-g" data-to="70">70<small>%+</small></b><p data-small>POD 市场占有率</p></div>
-      <div><b class="fg-num fg-g" data-to="8">8<small>年</small></b><p data-small>专注 POD</p></div>
+      <div><b class="fg-num fg-g" data-to="30">30<small>+</small></b><p data-small>对接平台</p></div>
+      <div><b class="fg-num fg-g" data-to="98">98<small>%</small></b><p data-small>自动套图</p></div>
+      <div><b class="fg-num fg-g" data-to="99">99<small>%</small></b><p data-small>当天发货</p></div>
     </div>
     <div class="abs fg-qrs" data-beat="2" data-stagger=".08" style="left:998px;top:190px">
-      <div class="fg-qr" data-fg-qr="wechat"><span data-small>公众号</span></div>
-      <div class="fg-qr" data-fg-qr="douyin"><span data-small>抖音号</span></div>
-      <div class="fg-qr" data-fg-qr="business"><span data-small>商务合作</span></div>
+      <div class="fg-qr"><span data-small>公众号</span></div>
+      <div class="fg-qr"><span data-small>抖音号</span></div>
+      <div class="fg-qr"><span data-small>商务合作</span></div>
     </div>
     <div class="abs fg-contact" data-beat="2" data-mascot="2" data-mascot-side="bottom" data-mascot-x=".78" data-mascot-pose="thanks" style="left:998px;top:530px;width:802px">
-      <p><b>电话</b><span>400-996-5359</span></p>
-      <p><b>官网</b><span>fangguo.com</span></p>
-      <p><b>地址</b><span>深圳市龙岗区坂田街道岗辉路天安云谷二期 4 栋 2002</span></p>
+      <p><b>电话</b><span>〈电话〉</span></p>
+      <p><b>官网</b><span>〈官网〉</span></p>
+      <p><b>地址</b><span>〈地址〉</span></p>
     </div>
     <div class="mascot guide" style="left:1640px;top:820px"></div>`,
   notes: [
-    { beat: 0, say: '最后介绍一下我们：深圳市渔童科技有限公司，满怀理想、脚踏实地。' },
-    { beat: 1, key: '10 万+', say: '我们服务了十万多家用户，POD 市场占有率超过七成，专注这个行业八年。' },
-    { beat: 2, say: '扫码关注公众号和抖音，商务合作找企业微信，或者直接打电话。谢谢大家！' },
+    { beat: 0, say: '最后介绍一下我们：方果，想让每一单都准时发出去。' },
+    { beat: 1, key: '30+', say: '三十多个平台一个后台接单，九成八的订单自动套图，九成九当天发货。' },
+    { beat: 2, say: '扫码关注我们，商务合作加企业微信，或者直接打电话。谢谢大家！' },
   ],
 });

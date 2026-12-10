@@ -1,8 +1,6 @@
 /* =====================================================================
    风格 · 方果 fangguo（现代风，浅色底）
-   - 给方果 ERP（POD 按需印制行业的 SaaS ERP，深圳市渔童科技有限公司）的同事用：对外给客户演讲、对内给领导汇报。
-     来源：定稿样页 _private/brand/方果样页/方果-第三轮.html（版式、数字、颜色）、方果-背景微动效.html（背景），
-     主要学方果官网「工具箱」那组图片的样子：高级、干净、大气、不单调
+   - 方果的品牌风格：对外给客户演讲、对内给领导汇报。样子是浅色工具箱风：高级、干净、大气、不单调
    - 样子：近白底上一层会慢慢动的背景（见下面「背景」）；卡片是纯白大圆角、极淡的投影；
      主色是品牌蓝 #3B74F0（渐变 #6BA6FF → #3B74F0），品牌红 #ED5E6E 只用来点题（封面标题里的一两个字、Logo）；
      数字用 Bahnschrift（退到 DIN Alternate）字重 600、等宽数字，数字和单位分开排（单位约 0.36 倍、颜色淡），可以带淡蓝渐变。
@@ -11,7 +9,7 @@
      没有主题行的页（封面、结尾）放在章节标记前面。Logo 文件在 vendor/brand/fangguo/，fangguo.css 用相对路径引用，
      双击离线打开也显示；new 选了这个风格时把 vendor/brand/fangguo/ 一起带进课件
    - 适合讲：给客户演讲、领导汇报、产品介绍、经营数据。不适合：手绘感、童趣的内容，大段代码
-   - 默认形象：方小果 fangfang（公司 IP「方小果」：红色圆角方脑袋、浅粉屏幕脸的小果子，mascots/fangfang.js）。
+   - 默认形象：方小果 fangfang（红色圆角方脑袋、浅粉屏幕脸的小果子，mascots/fangfang.js）。
      除了 idle、point、happy、rest，还有 ask 疑问、think 思考、idea 灵感、wow 惊讶、ok 点赞、thanks 致谢，
      页面上写 data-mascot-pose="ask" 这样用（讲「为什么」用 ask，结尾用 thanks）
    - 背景（backdrop 放进铺满窗口的背景层，两组按页型自动换）：
@@ -46,11 +44,11 @@
        骨架线 <i class="fg-sk" style="width:60%"></i>，图片占位 <i class="fg-ph"></i>（加 on 是选中的蓝框）
      · .fg-win.fg-float：浮窗，叠在大窗前面、轻轻倾斜 2°（--fg-tilt 可改，不超过 2°），投影更深；里面放 .fg-float-b（图标或进度环 + 两行字）。
        只盖住大窗里的骨架线、图片占位，不盖字
-     · .fg-fold：折角标签（照工具箱「API」小卡：右下角切掉一块，切口上盖一片折过来的浅色三角，三角下面一道柔和投影，白字）。
+     · .fg-fold：折角标签（右下角切掉一块，切口上盖一片折过来的浅色三角，三角下面一道柔和投影，白字）。
        data-fg-tone 换颜色；属于一张图的一部分，建议写 data-recede="off"
      · .fg-bleed：出血底板。页面里写 <i class="fg-bleed" hidden></i>（加 fg-left 换到左边），背景层里一整块浅蓝底板从舞台 x 1000
        （左边是 x 920）铺到窗口边缘、上下出血，窗口不是 16:9 也铺满（画在舞台里的东西会在舞台边上断开，所以放在背景层）
-     · .fg-chip：浅蓝小胶囊（封面上的「方果 ERP · 解决方案」这类）
+     · .fg-chip：浅蓝小胶囊（封面上的「方果 · 客户方案」这类）
      · .fg-panel：浅蓝大圆角底板（装饰，不放字），封面右边、流程页右边垫在界面窗后面；加 fg-left 圆角换到右边
      · .fg-bars：柱状图。<div class="fg-bars" data-fg-bars="286,318,352,371,402,511" data-fg-labels="4 月,5 月,…"
        data-fg-hi="6"（第几根用渐变蓝突出，从 1 数）data-fg-hi-beat="2"（可选：到第几拍才点亮那根）data-fg-max="560"（可选：纵轴上限）
@@ -69,8 +67,8 @@
      · .fg-plat：一条「已对接平台」横栏，<span data-small>已对接平台</span><b>TEMU</b><b>SHEIN</b>…
      · .fg-flow > .fg-step：流程清单。一项 <div class="fg-step"><div><h4>名字</h4><p data-beat="1">一句说明</p></div></div>，
        序号自动生成。名字第 0 拍就在（整条路先摆出来），说明到拍出现；讲到的一项序号变浅蓝，当前一项序号是渐变蓝、名字变蓝
-     · .fg-about 关于我们：.fg-qr[data-fg-qr="wechat|douyin|business"]（二维码卡：公众号、抖音号、商务合作企业微信，
-       图片在 vendor/brand/fangguo/，卡里只写下面那行字），.fg-contact（电话、官网、地址，一行一个 <p><b>电话</b>…</p>）
+     · .fg-about 关于我们：.fg-qr（二维码卡：<div class="fg-qr"><img src="素材/公众号.png" alt="公众号"><span data-small>公众号</span></div>，
+       图放进 素材/；没放 <img> 时显示「二维码」占位框），.fg-contact（电话、官网、地址，一行一个 <p><b>电话</b>…</p>）
    - 招牌交互（只有方果有，讲 SaaS 产品和 POD 工厂最贴切；同一页一次只动一处主角，0.3–0.8 秒）：
      · .fg-demo 界面演示：一扇界面窗（.fg-win.fg-demo）按拍「操作」起来。要点的按钮写 data-fg-click="拍号"（.fg-key 是蓝色按钮，加 fg-ghost 是描边按钮），
        到那一拍光标移过去点一下（光标跟着页面的 data-now 走，位置由这里量）；列表一行 .fg-demo-row（.fg-chk 勾、<b> 编号、<span> 内容、<em> 状态，
@@ -580,7 +578,8 @@
     const lensHosts = new Set([...s.querySelectorAll('[data-fg-focus]')].map(t => t.closest('.fg-win, .fg-lensbox')).filter(Boolean));
     lensHosts.forEach(hst => { if (!hst.querySelector(':scope > .fg-lens')) hst.insertAdjacentHTML('beforeend', '<i class="fg-lens" aria-hidden="true"></i>'); });
     if (s.querySelector('.fg-demo, .fg-lens')) watchNow(s);
-    s.querySelectorAll('.fg-qr[data-fg-qr]').forEach(q => { q.setAttribute('role', 'img'); if (!q.getAttribute('aria-label')) q.setAttribute('aria-label', '二维码：' + q.textContent.trim()); });
+    // 没放图的二维码卡是占位框：给读屏一个名字（放了 <img> 的由图片的 alt 交代）
+    s.querySelectorAll('.fg-qr').forEach(q => { if (q.querySelector('img')) return; q.setAttribute('role', 'img'); if (!q.getAttribute('aria-label')) q.setAttribute('aria-label', '二维码占位：' + q.textContent.trim()); });
     // 页型：封面、章节、结尾、关于我们用 A（柔光 + 波纹），其余用 B（晕染 + 网格）
     const mark = s.querySelector('[data-fg-bg]');
     const want = mark && /^[ab]$/.test(mark.dataset.fgBg) ? mark.dataset.fgBg
@@ -612,7 +611,7 @@
   }
 
   Deck.scene('fangguo', {
-    label: '方果',
+    label: '方果风',
     family: 'corp',
     dark: false,
     mascot: 'fangfang',

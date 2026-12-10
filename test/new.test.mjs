@@ -357,11 +357,11 @@ test('没选像素游戏：不带像素字体', async () => {
 });
 
 /* ------------------------------------------------------------------
-   风格自带的品牌素材：方果的 Logo 和二维码放在 template/vendor/brand/fangguo/，
+   风格自带的品牌素材：方果风的 Logo 放在 template/vendor/brand/fangguo/，
    规则和像素字体一样，只有选了 fangguo 时 new 才把它复制进课件
    ------------------------------------------------------------------ */
 
-test('选了方果：带上 vendor/brand/fangguo/，风格 CSS 引用的 Logo、二维码都找得到；没选不带', async () => {
+test('选了方果风：带上 vendor/brand/fangguo/，风格 CSS 引用的 Logo 都找得到；没选不带', async () => {
   const dir = join(tmp(), '方果课件');
   const r = await createDeck(dir, { title: '方果', scenes: ['fangguo'] }, offline());
   assert.equal(r.mascot, 'fangfang');
@@ -372,7 +372,7 @@ test('选了方果：带上 vendor/brand/fangguo/，风格 CSS 引用的 Logo、
   for (const f of readdirSync(src)) assert.equal(sha256(readFileSync(join(got, f))), sha256(readFileSync(join(src, f))), f);
   const css = readFileSync(join(dir, 'scenes', 'fangguo.css'), 'utf8');
   const urls = [...css.matchAll(/url\("(\.\.\/vendor\/brand\/fangguo\/[^"]+)"\)/g)].map(m => m[1]);
-  assert.ok(urls.length >= 4, 'fangguo.css 里没找到 Logo 和二维码的引用');
+  assert.ok(urls.some(u => u.endsWith('/logo.svg')), 'fangguo.css 里没找到 Logo 的引用');
   for (const u of urls) assert.ok(existsSync(join(dir, 'scenes', u)), '课件里 fangguo.css 引用的文件不存在：' + u);
 
   const other = join(tmp(), 'deck');

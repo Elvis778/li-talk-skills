@@ -116,11 +116,11 @@ More than colour swaps: layouts, structure and what happens on each beat follow 
 |---|---|---|---|
 | <img src="docs/images/styles/pixel.jpg" width="240" alt="Pixel Game"> | **Pixel Game** `pixel` | Xiaoqi: a pixel guide carrying a pennant | Tutorials, onboarding, level-by-level steps, casual team talks |
 
-### Corporate (company brand)
+### Corporate (brand-specific)
 
 | Look | Style | Default mascot | Good for |
 |---|---|---|---|
-| <img src="docs/images/styles/fangguo.jpg" width="240" alt="Fangguo"> | **Fangguo** `fangguo` | Fang Xiaoguo: the company IP, a little fruit with a rounded square head | Client pitches, reports to management, product intros, business numbers |
+| <img src="docs/images/styles/fangguo.jpg" width="240" alt="Fangguo"> | **Fangguo** `fangguo` | Fang Xiaoguo: a little red fruit with a rounded square head | Client pitches, reports to management, product intros, business numbers |
 
 ## Presenting
 
