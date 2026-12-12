@@ -1,0 +1,26 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # 每天北京时间凌晨 2 点
+  workflow_dispatch:        # 也可仨手动点运行
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Merge upstream master
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/xiaoli1999/li-talk-skills.git
+          git fetch upstream master
+          git merge --ff-only upstream/master || git merge --no-edit upstream/master
+          git push origin master
